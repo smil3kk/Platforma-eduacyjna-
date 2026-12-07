@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Matematyka od Podstaw — Osobisty Korepetytor</title>
-    <meta name="description" content="Osobista platforma do nauki matematyki na poziomie rozszerzonym i akademickim na podstawie własnych plików PDF i zdjęć z teorią od podstaw, wybranymi zadaniami i rozwiązaniami krok po kroku." />
-    <meta property="og:title" content="Matematyka od Podstaw — Osobisty Korepetytor" />
-    <meta property="og:description" content="Osobista platforma do nauki matematyki na poziomie rozszerzonym i akademickim na podstawie własnych plików PDF i zdjęć z teorią od podstaw, wybranymi zadaniami i rozwiązaniami krok po kroku." />
+    <title>Portal Studiów — Platforma Edukacyjna</title>
+    <meta name="description" content="Osobisty portal akademicki: Matematyka I, Informatyka Ekonomiczna, Matematyka Finansowa i Technologie Informacyjne — ściągawki, quizy, zadania krok po kroku i notatki." />
+    <meta property="og:title" content="Portal Studiów — Platforma Edukacyjna" />
+    <meta property="og:description" content="Osobisty portal akademicki: Matematyka I, Informatyka Ekonomiczna, Matematyka Finansowa i Technologie Informacyjne." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -56,22 +56,21 @@
       (function () {
         try {
           var stored = window.localStorage.getItem('matematyka_korepetytor_theme_v1');
-          var prefersDark =
-            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-          } else {
+          var isLight = stored === 'light';
+          if (isLight) {
             document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
     <script id="MathJax-script" defer src="/mathjax/tex-svg.js"></script>
   </head>
-  <body class="bg-[#F6F8FC] text-slate-900 antialiased dark:bg-[#0B1221] dark:text-slate-100">
+  <body class="bg-[#F5F5F7] text-[#1D1D1F] antialiased selection:bg-[#0A84FF]/30 selection:text-white dark:bg-[#050507] dark:text-[#F5F5F7]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

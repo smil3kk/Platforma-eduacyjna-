@@ -80,16 +80,16 @@ export function TopicSidebar({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-white transition-colors dark:bg-[#0F172A]">
+    <div className="flex h-full flex-col bg-white/90 transition-colors dark:bg-[#0B0B0D]/90">
       {/* Study Progress Bar + Review & Favorites Shortcuts */}
-      <div className="border-b border-slate-200 p-5 dark:border-slate-800">
+      <div className="border-b border-black/[0.06] p-5 dark:border-white/[0.08]">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-sm font-bold text-[#0F2557] dark:text-slate-100">
+          <span className="text-xs font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
             Postęp nauki
           </span>
           <span
             data-testid="overall-progress-percent"
-            className="font-mono-num text-sm font-bold text-teal-700 dark:text-teal-300"
+            className="tabular-nums text-xs font-semibold text-[#0071E3] dark:text-[#409CFF]"
           >
             {stats.overallPercent}%
           </span>
@@ -100,14 +100,14 @@ export function TopicSidebar({
           aria-valuenow={stats.overallPercent}
           aria-valuemin={0}
           aria-valuemax={100}
-          className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"
+          className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/10"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-blue-600 via-violet-500 to-teal-400 transition-all duration-200"
+            className="h-full rounded-full bg-[#0A84FF] transition-all duration-300"
             style={{ width: `${stats.overallPercent}%` }}
           />
         </div>
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-400 font-mono-num">
+        <div className="tabular-nums mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
           <span>
             Teoria: {stats.masteredSubtopics}/{stats.totalSubtopics}
           </span>
@@ -126,20 +126,18 @@ export function TopicSidebar({
               onCloseMobile();
             }}
             aria-current={activeSpecialView === 'review' ? 'page' : undefined}
-            className={`flex min-h-[40px] items-center justify-between gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-orange-500 ${
+            className={`flex h-9 items-center justify-between gap-1.5 rounded-2xl border px-3 text-xs font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#FF9F0A] ${
               activeSpecialView === 'review'
-                ? 'border-orange-400 bg-orange-50 text-orange-950 shadow-xs dark:border-orange-400/60 dark:bg-orange-950/55 dark:text-orange-100'
-                : stats.reviewCount > 0
-                  ? 'border-orange-200 bg-orange-50/60 text-orange-900 hover:bg-orange-100/70 dark:border-orange-500/35 dark:bg-orange-950/30 dark:text-orange-200 dark:hover:bg-orange-950/50'
-                  : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-orange-50/50 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'border-[#FF9F0A]/50 bg-[#FF9F0A]/15 text-[#C66F00] dark:text-[#FF9F0A]'
+                : 'border-black/[0.07] bg-black/[0.03] text-[#1D1D1F] hover:bg-black/[0.06] dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]'
             }`}
           >
             <span className="inline-flex items-center gap-1.5 truncate">
               <Bookmark
                 className={`h-3.5 w-3.5 shrink-0 ${
                   stats.reviewCount > 0 || activeSpecialView === 'review'
-                    ? 'text-orange-600 dark:text-orange-400'
-                    : 'text-slate-400'
+                    ? 'text-[#FF9F0A]'
+                    : 'text-[#86868B]'
                 }`}
                 aria-hidden="true"
               />
@@ -147,7 +145,7 @@ export function TopicSidebar({
             </span>
             <span
               data-testid="sidebar-review-count"
-              className="font-mono-num font-bold text-orange-700 dark:text-orange-300"
+              className="tabular-nums font-semibold text-[#C66F00] dark:text-[#FF9F0A]"
             >
               {stats.reviewCount}
             </span>
@@ -160,20 +158,18 @@ export function TopicSidebar({
               onCloseMobile();
             }}
             aria-current={activeSpecialView === 'favorites' ? 'page' : undefined}
-            className={`flex min-h-[40px] items-center justify-between gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-pink-500 ${
+            className={`flex h-9 items-center justify-between gap-1.5 rounded-2xl border px-3 text-xs font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#FF375F] ${
               activeSpecialView === 'favorites'
-                ? 'border-pink-400 bg-pink-50 text-pink-950 shadow-xs dark:border-pink-400/60 dark:bg-pink-950/55 dark:text-pink-100'
-                : stats.favoriteCount > 0
-                  ? 'border-pink-200 bg-pink-50/60 text-pink-900 hover:bg-pink-100/70 dark:border-pink-500/35 dark:bg-pink-950/30 dark:text-pink-200 dark:hover:bg-pink-950/50'
-                  : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:bg-pink-50/50 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:bg-slate-800'
+                ? 'border-[#FF375F]/50 bg-[#FF375F]/15 text-[#D70015] dark:text-[#FF6482]'
+                : 'border-black/[0.07] bg-black/[0.03] text-[#1D1D1F] hover:bg-black/[0.06] dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-[#F5F5F7] dark:hover:bg-white/[0.08]'
             }`}
           >
             <span className="inline-flex items-center gap-1.5 truncate">
               <Heart
                 className={`h-3.5 w-3.5 shrink-0 ${
                   stats.favoriteCount > 0 || activeSpecialView === 'favorites'
-                    ? 'fill-pink-500 text-pink-600 dark:text-pink-400'
-                    : 'text-slate-400'
+                    ? 'fill-[#FF375F] text-[#FF375F]'
+                    : 'text-[#86868B]'
                 }`}
                 aria-hidden="true"
               />
@@ -181,7 +177,7 @@ export function TopicSidebar({
             </span>
             <span
               data-testid="sidebar-favorite-count"
-              className="font-mono-num font-bold text-pink-700 dark:text-pink-300"
+              className="tabular-nums font-semibold text-[#D70015] dark:text-[#FF6482]"
             >
               {stats.favoriteCount}
             </span>
@@ -190,13 +186,13 @@ export function TopicSidebar({
       </div>
 
       {/* Topic & Task Search */}
-      <div className="border-b border-slate-200 p-4 dark:border-slate-800">
+      <div className="border-b border-black/[0.06] p-4 dark:border-white/[0.08]">
         <label htmlFor="topic-search-input" className="sr-only">
           Wyszukaj temat, podpunkt lub zadanie
         </label>
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#86868B]"
             aria-hidden="true"
           />
           <input
@@ -204,17 +200,17 @@ export function TopicSidebar({
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Szukaj tematu lub zadania..."
-            className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500/20 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:border-teal-400 dark:focus:bg-slate-900"
+            placeholder="Szukaj zagadnień..."
+            className="w-full rounded-2xl border border-black/[0.08] bg-black/[0.03] py-2 pl-9 pr-9 text-xs text-[#1D1D1F] placeholder:text-[#86868B] transition-all focus:border-black/20 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/15 dark:border-white/[0.08] dark:bg-white/[0.05] dark:text-[#F5F5F7] dark:placeholder:text-[#6E6E73] dark:focus:border-white/25 dark:focus:bg-black/60 dark:focus:ring-white/15"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => onSearchChange('')}
               aria-label="Wyczyść wyszukiwanie"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#86868B] hover:text-[#1D1D1F] dark:hover:text-[#F5F5F7]"
             >
-              <X className="h-4 w-4" aria-hidden="true" />
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -223,8 +219,8 @@ export function TopicSidebar({
       {/* Topics, Subtopics & Direct Task Search Results */}
       <nav aria-label="Spis tematów i podpunktów" className="flex-1 overflow-y-auto p-3">
         {searchQuery.trim().length >= 2 && matchingProblems.length > 0 && (
-          <div className="mb-4 rounded-xl border border-teal-200/80 bg-teal-50/50 p-2.5 dark:border-teal-500/30 dark:bg-teal-950/30">
-            <div className="px-1.5 text-[11px] font-bold text-teal-800 dark:text-teal-300">
+          <div className="mb-4 rounded-2xl border border-[#0A84FF]/25 bg-[#0A84FF]/[0.08] p-2.5">
+            <div className="px-1.5 text-[11px] font-semibold text-[#0071E3] dark:text-[#409CFF]">
               Pasujące zadania ({matchingProblems.length})
             </div>
             <ul className="mt-1.5 space-y-1">
@@ -236,12 +232,12 @@ export function TopicSidebar({
                       onSelectProblemFromSearch(subtopic.id, problem.id);
                       onCloseMobile();
                     }}
-                    className="flex w-full flex-col rounded-lg px-2 py-1.5 text-left text-xs transition-colors hover:bg-white/90 dark:hover:bg-slate-800/90"
+                    className="flex w-full flex-col rounded-xl px-2.5 py-1.5 text-left text-xs transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
                   >
-                    <span className="font-mono-num font-bold text-[#0F2557] dark:text-teal-200">
+                    <span className="tabular-nums font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                       {problem.numberLabel} · {subtopic.code}
                     </span>
-                    <span className="truncate text-[11px] text-slate-600 dark:text-slate-300">
+                    <span className="truncate text-[11px] text-[#6E6E73] dark:text-[#A1A1A6]">
                       {problem.statement.replace(/\$\$?|\\\[|\\\]/g, '').slice(0, 56)}
                     </span>
                   </button>
@@ -252,7 +248,7 @@ export function TopicSidebar({
         )}
 
         {topics.length === 0 ? (
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300">
+          <div className="rounded-2xl border border-black/[0.06] bg-black/[0.03] p-4 text-center text-xs text-[#6E6E73] dark:border-white/[0.08] dark:bg-white/[0.04] dark:text-[#A1A1A6]">
             Brak tematów pasujących do frazy „{searchQuery}”.
           </div>
         ) : (
@@ -262,30 +258,30 @@ export function TopicSidebar({
               return (
                 <li
                   key={topic.id}
-                  className="border-b border-slate-100 pb-2 last:border-b-0 dark:border-slate-800/80"
+                  className="border-b border-black/[0.05] pb-2 last:border-b-0 dark:border-white/[0.06]"
                 >
                   <button
                     type="button"
                     aria-expanded={!isCollapsed}
                     onClick={() => toggleTopic(topic.id)}
-                    className="flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-sm font-bold text-violet-950 transition-colors hover:bg-violet-50/70 focus-visible:outline-2 focus-visible:outline-violet-600 dark:text-violet-200 dark:hover:bg-violet-950/40"
+                    className="flex w-full items-start justify-between gap-2 rounded-xl px-2.5 py-2 text-left text-xs font-semibold tracking-tight text-[#1D1D1F] transition-colors hover:bg-black/[0.04] focus-visible:outline-2 focus-visible:outline-[#0A84FF] dark:text-[#F5F5F7] dark:hover:bg-white/[0.06]"
                   >
                     <span className="leading-snug">{topic.title}</span>
                     {isCollapsed ? (
                       <ChevronRight
-                        className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#86868B]"
                         aria-hidden="true"
                       />
                     ) : (
                       <ChevronDown
-                        className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#86868B]"
                         aria-hidden="true"
                       />
                     )}
                   </button>
 
                   {!isCollapsed && (
-                    <ul className="mt-1 space-y-1 pl-2">
+                    <ul className="mt-1 space-y-1 pl-1.5">
                       {topic.subtopics.map((sub) => {
                         const isSelected =
                           activeSpecialView === 'none' && sub.id === selectedSubtopicId;
@@ -306,40 +302,40 @@ export function TopicSidebar({
                                 onCloseMobile();
                               }}
                               aria-current={isSelected ? 'page' : undefined}
-                              className={`flex w-full items-start gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition-all duration-150 focus-visible:outline-2 focus-visible:outline-blue-600 ${
+                              className={`flex w-full items-start gap-2.5 rounded-2xl border px-3 py-2 text-left text-xs transition-all duration-200 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#0A84FF] ${
                                 isSelected
-                                  ? 'border-indigo-200/90 bg-gradient-to-r from-indigo-50 via-blue-50/70 to-violet-50/70 font-semibold text-[#1E3A8A] shadow-xs dark:border-indigo-500/40 dark:from-indigo-950/80 dark:via-blue-950/60 dark:to-violet-950/60 dark:text-indigo-200'
-                                  : 'border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                                  ? 'border-[#0A84FF]/35 bg-[#0A84FF]/12 font-semibold text-[#0071E3] dark:border-[#0A84FF]/40 dark:bg-[#0A84FF]/16 dark:text-[#F5F5F7]'
+                                  : 'border-transparent text-[#6E6E73] hover:bg-black/[0.04] hover:text-[#1D1D1F] dark:text-[#A1A1A6] dark:hover:bg-white/[0.05] dark:hover:text-[#F5F5F7]'
                               }`}
                             >
                               <span
-                                className={`font-mono-num mt-0.5 shrink-0 text-xs font-bold ${
+                                className={`tabular-nums mt-0.5 shrink-0 font-mono text-[11px] font-semibold ${
                                   isSelected
-                                    ? 'text-teal-700 dark:text-teal-300'
-                                    : 'text-slate-500 dark:text-slate-400'
+                                    ? 'text-[#0A84FF] dark:text-[#409CFF]'
+                                    : 'text-[#86868B]'
                                 }`}
                               >
                                 {sub.code}
                               </span>
-                              <span className="flex-1 min-w-0">
+                              <span className="min-w-0 flex-1">
                                 <span className="block leading-snug">{sub.title}</span>
-                                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-normal text-slate-500 dark:text-slate-400">
+                                <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-normal text-[#86868B]">
                                   {activeTab === 'teoria' ? (
                                     isMastered ? (
-                                      <span className="inline-flex items-center gap-1 font-medium text-emerald-700 dark:text-emerald-400">
-                                        <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                      <span className="inline-flex items-center gap-1 font-medium text-[#1E8E3E] dark:text-[#30D158]">
+                                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                                         Opanowane
                                       </span>
                                     ) : (
                                       <span>Do opanowania</span>
                                     )
                                   ) : (
-                                    <span className="font-mono-num">
+                                    <span className="tabular-nums">
                                       Zadania: {doneCount}/{sub.problems.length}
                                     </span>
                                   )}
                                   {isFlaggedReview && (
-                                    <span className="font-semibold text-orange-700 dark:text-orange-400">
+                                    <span className="font-medium text-[#C66F00] dark:text-[#FF9F0A]">
                                       · Do powtórki
                                     </span>
                                   )}
@@ -365,15 +361,17 @@ export function TopicSidebar({
       {/* Desktop Sticky Sidebar */}
       <aside
         ref={desktopAsideRef}
-        className="hidden w-80 shrink-0 border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-[#0F172A] lg:block"
+        className="hidden w-80 shrink-0 border-r border-black/[0.06] bg-white/80 backdrop-blur-2xl dark:border-white/[0.08] dark:bg-[#0B0B0D]/80 lg:block"
       >
-        <div className="sticky top-16 h-[calc(100vh-4rem)]">{sidebarContent}</div>
+        <div className="sticky top-[calc(var(--portal-nav-height,0px)+4rem)] h-[calc(100vh-var(--portal-nav-height,0px)-4rem)]">
+          {sidebarContent}
+        </div>
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-40 flex lg:hidden"
+          className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Spis tematów"
@@ -381,18 +379,18 @@ export function TopicSidebar({
           <div
             aria-hidden="true"
             onClick={onCloseMobile}
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
           />
-          <div className="relative z-10 flex w-[86vw] max-w-sm flex-col bg-white shadow-xl dark:bg-[#0F172A]">
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-              <span className="font-display text-base font-bold text-[#0F2557] dark:text-slate-100">
+          <div className="relative z-10 flex w-[86vw] max-w-sm flex-col border-r border-white/[0.08] bg-white shadow-2xl dark:bg-[#0B0B0D]">
+            <div className="flex items-center justify-between border-b border-black/[0.06] px-4 py-3 dark:border-white/[0.08]">
+              <span className="text-sm font-semibold text-[#1D1D1F] dark:text-[#F5F5F7]">
                 Tematy i podpunkty
               </span>
               <button
                 type="button"
                 onClick={onCloseMobile}
                 aria-label="Zamknij menu"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6E6E73] hover:bg-black/[0.06] dark:text-[#A1A1A6] dark:hover:bg-white/[0.1]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>

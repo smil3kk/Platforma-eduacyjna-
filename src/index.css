@@ -3,31 +3,49 @@
 
 @layer base {
   :root {
-    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
     --study-font-scale: 1;
+    --portal-nav-height: 3.25rem;
   }
 
   html {
     font-family: var(--font-sans);
-    background-color: #F6F8FC;
-    color: #0F172A;
+    background-color: #F5F5F7;
+    color: #1D1D1F;
     scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html.dark {
-    background-color: #0B1221;
-    color: #F1F5F9;
+    background-color: #050507;
+    color: #F5F5F7;
     color-scheme: dark;
   }
 
+  body {
+    font-family: var(--font-sans);
+    background-color: #F5F5F7;
+    color: #1D1D1F;
+    overflow-x: clip;
+  }
+
   html.dark body {
-    letter-spacing: 0.006em;
+    background-color: #050507;
+    color: #F5F5F7;
+    background-image:
+      radial-gradient(ellipse 85% 48% at 50% -12%, rgba(10, 132, 255, 0.085), transparent 62%),
+      radial-gradient(ellipse 55% 40% at 85% 8%, rgba(191, 90, 242, 0.045), transparent 58%),
+      radial-gradient(ellipse 55% 38% at 15% 14%, rgba(48, 209, 88, 0.045), transparent 58%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
@@ -35,6 +53,121 @@
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Apple-style translucent glass materials */
+.apple-glass {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+}
+
+html.dark .apple-glass {
+  background-color: rgba(28, 28, 30, 0.75);
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 14px 40px -14px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+}
+
+.apple-excel-sheet {
+  background-color: #121214;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 10px 30px -14px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  -webkit-overflow-scrolling: touch;
+}
+
+.apple-glass-well {
+  background-color: rgba(0, 0, 0, 0.035);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+html.dark .apple-glass-well {
+  background-color: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+}
+
+/* Harmonize legacy dark navy surfaces inside Matematyka views to Apple obsidian & zinc glass */
+html.dark .matematyka-apple-scope {
+  background-color: #050507 !important;
+  color: #F5F5F7;
+}
+
+html.dark .matematyka-apple-scope .dark\:bg-\[\#0B1221\],
+html.dark .matematyka-apple-scope .dark\:bg-\[\#0F172A\],
+html.dark .matematyka-apple-scope .dark\:bg-\[\#0F172A\]\/95 {
+  background-color: rgba(14, 14, 16, 0.86) !important;
+  backdrop-filter: blur(28px) saturate(150%);
+}
+
+html.dark .matematyka-apple-scope .dark\:bg-\[\#131D33\],
+html.dark .matematyka-apple-scope .dark\:bg-\[\#131D33\]\/95,
+html.dark .matematyka-apple-scope .dark\:bg-slate-900,
+html.dark .matematyka-apple-scope .dark\:bg-slate-900\/90,
+html.dark .matematyka-apple-scope .dark\:bg-slate-800\/80,
+html.dark .matematyka-apple-scope .dark\:bg-slate-800\/60 {
+  background-color: rgba(28, 28, 30, 0.78) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+}
+
+html.dark .matematyka-apple-scope .dark\:border-slate-800,
+html.dark .matematyka-apple-scope .dark\:border-slate-800\/90,
+html.dark .matematyka-apple-scope .dark\:border-slate-800\/80,
+html.dark .matematyka-apple-scope .dark\:border-slate-700,
+html.dark .matematyka-apple-scope .dark\:border-slate-700\/80 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Custom minimal dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+
+html.dark * {
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.18);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.32);
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.28);
 }
 
 /* Dynamic text & math scaling inside the active study content area */
