@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Matematyka od Podstaw — Osobisty Korepetytor</title>
+    <meta name="description" content="Osobista platforma do nauki matematyki na poziomie rozszerzonym i akademickim na podstawie własnych plików PDF i zdjęć z teorią od podstaw, wybranymi zadaniami i rozwiązaniami krok po kroku." />
+    <meta property="og:title" content="Matematyka od Podstaw — Osobisty Korepetytor" />
+    <meta property="og:description" content="Osobista platforma do nauki matematyki na poziomie rozszerzonym i akademickim na podstawie własnych plików PDF i zdjęć z teorią od podstaw, wybranymi zadaniami i rozwiązaniami krok po kroku." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      window.MathJax = {
+        loader: {
+          paths: {
+            mathjax: '/mathjax',
+            'mathjax-newcm': '/mathjax-newcm'
+          }
+        },
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']],
+          processEscapes: true
+        },
+        svg: {
+          fontCache: 'local'
+        },
+        options: {
+          enableMenu: false,
+          enableEnrichment: false,
+          enableExplorer: false,
+          enableSpeech: false,
+          enableBraille: false,
+          menuOptions: {
+            settings: {
+              enrich: false,
+              speech: false,
+              braille: false,
+              collapsible: false,
+              assistiveMml: false
+            }
+          }
+        },
+        startup: {
+          typeset: false
+        }
+      };
+    </script>
+    <script>
+      (function () {
+        try {
+          var stored = window.localStorage.getItem('matematyka_korepetytor_theme_v1');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || (stored !== 'light' && prefersDark);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script id="MathJax-script" defer src="/mathjax/tex-svg.js"></script>
+  </head>
+  <body class="bg-[#F6F8FC] text-slate-900 antialiased dark:bg-[#0B1221] dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

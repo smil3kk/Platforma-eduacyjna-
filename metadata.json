@@ -1,0 +1,6 @@
+{
+  "name": "Matematyka od Podstaw — Osobisty Korepetytor",
+  "description": "Osobista platforma do nauki matematyki na poziomie rozszerzonym i akademickim na podstawie własnych plików PDF i zdjęć z teorią od podstaw, wybranymi zadaniami i rozwiązaniami krok po kroku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

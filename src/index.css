@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --study-font-scale: 1;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #F6F8FC;
+    color: #0F172A;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    background-color: #0B1221;
+    color: #F1F5F9;
+    color-scheme: dark;
+  }
+
+  html.dark body {
+    letter-spacing: 0.006em;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Dynamic text & math scaling inside the active study content area */
+.study-readable-content {
+  font-size: calc(1rem * var(--study-font-scale, 1));
+}
+
+.study-readable-content .study-prose {
+  font-size: calc(0.97rem * var(--study-font-scale, 1));
+  line-height: 1.7;
+}
+
+.study-readable-content .study-prose-sm {
+  font-size: calc(0.89rem * var(--study-font-scale, 1));
+  line-height: 1.65;
+}
+
+/* Clean, contained MathJax rendering for matrices, determinants, and equations in Light & Dark mode */
+mjx-container {
+  outline: none;
+  color: inherit;
+}
+
+.study-readable-content mjx-container {
+  font-size: calc(1.04em * var(--study-font-scale, 1));
+}
+
+.study-readable-content mjx-container[jax="SVG"][display="true"] {
+  font-size: calc(1.12em * var(--study-font-scale, 1));
+}
+
+mjx-container[jax="SVG"][display="true"] {
+  display: block;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0.35rem;
+  margin: 0.5rem 0;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+mjx-container[jax="SVG"] > svg {
+  max-width: none;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Focus Mode suppresses distracting transitions & animations */
+[data-focus-mode="true"] *,
+[data-focus-mode="true"] *::before,
+[data-focus-mode="true"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
